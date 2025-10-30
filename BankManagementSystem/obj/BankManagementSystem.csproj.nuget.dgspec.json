@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "F:\\Projects\\isha .net final\\.net project Isha\\BankManagementSystem\\BankManagementSystem.csproj": {}
+    "C:\\Users\\Nayan Kotadiya\\Downloads\\.net project Nayan\\BankManagementSystem\\BankManagementSystem.csproj": {}
   },
   "projects": {
-    "F:\\Projects\\isha .net final\\.net project Isha\\BankManagementSystem\\BankManagementSystem.csproj": {
+    "C:\\Users\\Nayan Kotadiya\\Downloads\\.net project Nayan\\BankManagementSystem\\BankManagementSystem.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\Projects\\isha .net final\\.net project Isha\\BankManagementSystem\\BankManagementSystem.csproj",
+        "projectUniqueName": "C:\\Users\\Nayan Kotadiya\\Downloads\\.net project Nayan\\BankManagementSystem\\BankManagementSystem.csproj",
         "projectName": "BankManagementSystem",
-        "projectPath": "F:\\Projects\\isha .net final\\.net project Isha\\BankManagementSystem\\BankManagementSystem.csproj",
-        "packagesPath": "C:\\Users\\hp\\.nuget\\packages\\",
-        "outputPath": "F:\\Projects\\isha .net final\\.net project Isha\\BankManagementSystem\\obj\\",
+        "projectPath": "C:\\Users\\Nayan Kotadiya\\Downloads\\.net project Nayan\\BankManagementSystem\\BankManagementSystem.csproj",
+        "packagesPath": "C:\\Users\\Nayan Kotadiya\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Nayan Kotadiya\\Downloads\\.net project Nayan\\BankManagementSystem\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\hp\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Nayan Kotadiya\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net6.0"
