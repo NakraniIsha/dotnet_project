@@ -9,61 +9,61 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = BankManagementSystem
 build_property.RootNamespace = BankManagementSystem
-build_property.ProjectDir = C:\Users\Nayan Kotadiya\Downloads\.net project Nayan\BankManagementSystem\
+build_property.ProjectDir = F:\Projects\isha .net final\.net project Isha\BankManagementSystem\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 6.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\Nayan Kotadiya\Downloads\.net project Nayan\BankManagementSystem
+build_property.MSBuildProjectDirectory = F:\Projects\isha .net final\.net project Isha\BankManagementSystem
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 6.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/App.razor]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/App.razor]
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/Pages/AdminPage.razor]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/Pages/AdminPage.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5QYWdlLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/Pages/AdminUserTable.razor]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/Pages/AdminUserTable.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5Vc2VyVGFibGUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/Pages/Index.razor]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/Pages/Index.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXgucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/Pages/Register.razor]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/Pages/Register.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmVnaXN0ZXIucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/Shared/SurveyPrompt.razor]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/Shared/SurveyPrompt.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXFN1cnZleVByb21wdC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/_Imports.razor]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/Shared/MainLayout.razor]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/Shared/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-zzfuis3i9x
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/Shared/NavMenu.razor]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/Shared/NavMenu.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-9heavdq97x
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/Pages/Error.cshtml]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/Pages/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/Pages/_Host.cshtml]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/Pages/_Host.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3QuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Nayan Kotadiya/Downloads/.net project Nayan/BankManagementSystem/Pages/_Layout.cshtml]
+[F:/Projects/isha .net final/.net project Isha/BankManagementSystem/Pages/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0xheW91dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 

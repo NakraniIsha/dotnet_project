@@ -1118,25 +1118,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Nayan Kotadiya\\.nuget\\packages\\": {}
+    "C:\\Users\\hp\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Nayan Kotadiya\\Downloads\\.net project Nayan\\BankManagementSystem\\BankManagementSystem.csproj",
+      "projectUniqueName": "F:\\Projects\\isha .net final\\.net project Isha\\BankManagementSystem\\BankManagementSystem.csproj",
       "projectName": "BankManagementSystem",
-      "projectPath": "C:\\Users\\Nayan Kotadiya\\Downloads\\.net project Nayan\\BankManagementSystem\\BankManagementSystem.csproj",
-      "packagesPath": "C:\\Users\\Nayan Kotadiya\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Nayan Kotadiya\\Downloads\\.net project Nayan\\BankManagementSystem\\obj\\",
+      "projectPath": "F:\\Projects\\isha .net final\\.net project Isha\\BankManagementSystem\\BankManagementSystem.csproj",
+      "packagesPath": "C:\\Users\\hp\\.nuget\\packages\\",
+      "outputPath": "F:\\Projects\\isha .net final\\.net project Isha\\BankManagementSystem\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Nayan Kotadiya\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\hp\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net6.0"
       ],
       "sources": {
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -1191,6 +1190,24 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.AspNetCore.App.Ref",
+            "version": "[6.0.36, 6.0.36]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Host.win-x64",
+            "version": "[6.0.36, 6.0.36]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Ref",
+            "version": "[6.0.36, 6.0.36]"
+          },
+          {
+            "name": "Microsoft.WindowsDesktop.App.Ref",
+            "version": "[6.0.36, 6.0.36]"
+          }
+        ],
         "frameworkReferences": {
           "Microsoft.AspNetCore.App": {
             "privateAssets": "none"
@@ -1199,7 +1216,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.303\\RuntimeIdentifierGraph.json"
       }
     }
   }
