@@ -3,117 +3,135 @@
 @using BankManagementSystem
 @using Microsoft.EntityFrameworkCore
 @inject AppDbContext dbContext
+@inject BankingFunctions bankingFunctions
+
+<div class="container-fluid my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+            <h1 class="text-center mb-4">Banking System</h1>
 
 
-<h1>Banking System</h1>
 
-<!-- General Information Table -->
-<h2>General Information</h2>
-<table class="general-info-table">
-    <tr>
-        <th>Account ID</th>
-        <td><input type="text" @bind="@accountId" /></td>
-        <td><button class="btn1" @onclick="VerifyAccountId">Verify</button></td>
-    </tr>
-    @if (!string.IsNullOrEmpty(verificationMessage))
-    {
-        <tr>
-            <td colspan="3" style="color: @verificationMessageColor">@verificationMessage</td>
-        </tr>
-    }
-</table>
+            <!-- General Information Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><span class="oi oi-check"></span> General Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="accountId" class="form-label">Account ID</label>
+                        <div class="input-group">
+                            <input type="text" id="accountId" class="form-control" @bind="@accountId" placeholder="Enter Account ID" />
+                            <button class="btn btn-primary" @onclick="VerifyAccountId"><span class="oi oi-check"></span> Verify</button>
+                        </div>
+                        @if (sourceAccountFound)
+                        {
+                            <div class="mt-2 small text-muted">Name: <strong>@sourceAccountName</strong> · Balance: <strong>@sourceAccountBalance.ToString("C")</strong></div>
+                        }
+                    </div>
+                    @if (!string.IsNullOrEmpty(verificationMessage))
+                    {
+                        <div class="alert @alertClass">@verificationMessage</div>
+                    }
+                </div>
+            </div>
 
-<div class="transaction-section">
-    <!-- Deposit Table -->
-    <div class="transaction-table">
-        <h2>Deposit</h2>
-        <table class="deposit-table">
-            <tr>
-                <th>Amount</th>
-                <td><input type="number" @bind="@depositAmount" /></td>
-            </tr>
-            <tr>
-                <td colspan="2">
-                    <button class="btn1" @onclick="DepositFunds">Deposit</button>
-                </td>
-            </tr>
-            @if (!string.IsNullOrEmpty(depositMessage))
-            {
-                <tr>
-                    <td colspan="2" style="color: @depositMessageColor">@depositMessage</td>
-                </tr>
-            }
-            @if (depositCompleted)
-            {
-                <tr>
-                    <td colspan="2">New Balance: @newBalance</td>
-                </tr>
-            }
-        </table>
-    </div>
+            <!-- Transaction Section -->
+            <div class="row">
+                <!-- Deposit Card -->
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><span class="oi oi-plus"></span> Deposit</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="depositAmount" class="form-label">Amount</label>
+                                <input type="number" id="depositAmount" class="form-control" @bind="@depositAmount" placeholder="0.00" min="0" step="0.01" />
+                            </div>
+                            <button class="btn btn-success w-100" @onclick="DepositFunds"><span class="oi oi-plus"></span> Deposit</button>
+                            @if (!string.IsNullOrEmpty(depositMessage))
+                            {
+                                <div class="alert @depositAlertClass mt-3">@depositMessage</div>
+                            }
+                            @if (depositCompleted)
+                            {
+                                <div class="alert alert-info mt-3">New Balance: @newBalance.ToString("C")</div>
+                            }
+                        </div>
+                    </div>
+                </div>
 
-    <!-- Withdraw Table -->
-    <div class="transaction-table">
-        <h2>Withdraw</h2>
-        <table class="withdraw-table">
-            <tr>
-                <th>Amount</th>
-                <td><input type="number" @bind="@withdrawAmount" /></td>
-            </tr>
-            <tr>
-                <td colspan="2">
-                    <button class="btn1" @onclick="WithdrawFunds">Withdraw</button>
-                </td>
-            </tr>
-            @if (!string.IsNullOrEmpty(withdrawMessage))
-            {
-                <tr>
-                    <td colspan="2" style="color: @withdrawMessageColor">@withdrawMessage</td>
-                </tr>
-            }
-            @if (withdrawCompleted)
-            {
-                <tr>
-                    <td colspan="2">New Balance: @newBalance</td>
-                </tr>
-            }
-        </table>
+                <!-- Withdraw Card -->
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header bg-warning text-white">
+                            <h5 class="mb-0"><span class="oi oi-minus"></span> Withdraw</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="withdrawAmount" class="form-label">Amount</label>
+                                <input type="number" id="withdrawAmount" class="form-control" @bind="@withdrawAmount" placeholder="0.00" min="0" step="0.01" />
+                            </div>
+                            <button class="btn btn-warning w-100" @onclick="WithdrawFunds"><span class="oi oi-minus"></span> Withdraw</button>
+                            @if (!string.IsNullOrEmpty(withdrawMessage))
+                            {
+                                <div class="alert @withdrawAlertClass mt-3">@withdrawMessage</div>
+                            }
+                            @if (withdrawCompleted)
+                            {
+                                <div class="alert alert-info mt-3">New Balance: @newBalance.ToString("C")</div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transfer Card -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><span class="oi oi-transfer"></span> Transfer</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="recipientAccountId" class="form-label">Recipient Account ID</label>
+                            <div class="input-group">
+                                <input type="text" id="recipientAccountId" class="form-control" @bind="@recipientAccountId" placeholder="Enter Recipient ID" />
+                                <button class="btn btn-outline-info" @onclick="VerifyRecipient"><span class="oi oi-magnifying-glass"></span></button>
+                            </div>
+                            @if (recipientAccountFound)
+                            {
+                                <div class="mt-2 small text-muted">Recipient: <strong>@recipientAccountName</strong></div>
+                            }
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="transferAmount" class="form-label">Amount</label>
+                            <input type="number" id="transferAmount" class="form-control" @bind="@transferAmount" placeholder="0.00" min="0" step="0.01" />
+                        </div>
+                    </div>
+                    <button class="btn btn-info w-100" @onclick="TransferFunds"><span class="oi oi-transfer"></span> Transfer</button>
+                    @if (!string.IsNullOrEmpty(transferMessage))
+                    {
+                        <div class="alert @transferAlertClass mt-3">@transferMessage</div>
+                    }
+                    @if (transferCompleted)
+                    {
+                        <div class="alert alert-info mt-3">
+                            <div>Source: <strong>@accountId</strong> — @sourceAccountName</div>
+                            <div>Recipient: <strong>@recipientAccountId</strong> — @recipientAccountName</div>
+                            <div>New Source Balance: <strong>@newBalance.ToString("C")</strong></div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
-<!-- Transfer Table -->
-<table class="transfer-table">
-    <tr>
-        <h2>Transfer</h2>
-        <th>Recipient Account ID</th>
-        <td><input type="text" @bind="@recipientAccountId" /></td>
-    </tr>
-    <tr>
-        <th>Amount</th>
-        <td><input type="number" @bind="@transferAmount" /></td>
-    </tr>
-    <tr>
-        <td colspan="2">
-            <button class="btn1" @onclick="TransferFunds">Transfer</button>
-        </td>
-    </tr>
-    @if (!string.IsNullOrEmpty(transferMessage))
-    {
-        <tr>
-            <td colspan="2" style="color: @transferMessageColor">@transferMessage</td>
-        </tr>
-    }
-    @if (transferCompleted)
-    {
-        <tr>
-            <td colspan="2">New Balance: @newBalance</td>
-        </tr>
-    }
-</table>
-
 @code {
-    private string accountId;
-    private string recipientAccountId;
+    private string accountId = "";
+    private string recipientAccountId = "";
     private decimal depositAmount;
     private decimal withdrawAmount;
     private decimal transferAmount;
@@ -128,161 +146,104 @@
     private string withdrawMessageColor = "black";
     private string transferMessageColor = "black";
 
+    private string alertClass => verificationMessageColor == "green" ? "alert-success" : "alert-danger";
+    private string depositAlertClass => depositMessageColor == "green" ? "alert-success" : "alert-danger";
+    private string withdrawAlertClass => withdrawMessageColor == "green" ? "alert-success" : "alert-danger";
+    private string transferAlertClass => transferMessageColor == "green" ? "alert-success" : "alert-danger";
+
     private bool depositCompleted = false;
     private bool withdrawCompleted = false;
     private bool transferCompleted = false;
 
     private decimal newBalance = 0;
 
-    private void VerifyAccountId()
-    {
-        if (string.IsNullOrWhiteSpace(accountId))
-        {
-            verificationMessage = "Account ID is required.";
-            verificationMessageColor = "red";
-            return;
-        }
+    // Account details preview
+    private bool sourceAccountFound = false;
+    private string sourceAccountName = string.Empty;
+    private decimal sourceAccountBalance = 0m;
+    private bool recipientAccountFound = false;
+    private string recipientAccountName = string.Empty;
 
-        var account = dbContext.Accounts.FirstOrDefault(a => a.AccountId == accountId);
-        if (account != null)
+
+
+    private async Task VerifyAccountId()
+    {
+        var result = await bankingFunctions.VerifyAccountIdAsync(accountId);
+        verificationMessage = result.Message;
+        verificationMessageColor = result.Color;
+        sourceAccountFound = false;
+        sourceAccountName = string.Empty;
+        sourceAccountBalance = 0m;
+        if (result.IsValid)
         {
-            verificationMessage = "Account ID is valid.";
-            verificationMessageColor = "green";
-        }
-        else
-        {
-            verificationMessage = "Account ID not found.";
-            verificationMessageColor = "red";
+            var acct = await dbContext.Accounts.FirstOrDefaultAsync(a => a.AccountId == accountId);
+            if (acct != null)
+            {
+                sourceAccountFound = true;
+                sourceAccountName = $"{acct.Name} {acct.Surname}";
+                sourceAccountBalance = acct.Balance;
+            }
         }
     }
 
     private async Task DepositFunds()
     {
-        if (string.IsNullOrWhiteSpace(accountId))
+        var result = await bankingFunctions.DepositFundsAsync(accountId, depositAmount);
+        depositMessage = result.Message;
+        depositMessageColor = result.Color;
+        if (result.Color == "green")
         {
-            depositMessage = "Account ID is required.";
-            depositMessageColor = "red";
-            return;
-        }
-
-        var account = await dbContext.Accounts.FirstOrDefaultAsync(a => a.AccountId == accountId);
-        if (account != null)
-        {
-            if (depositAmount <= 0)
-            {
-                depositMessage = "Deposit amount must be greater than zero.";
-                depositMessageColor = "red";
-                return;
-            }
-
-            account.Balance += depositAmount;
-            await dbContext.SaveChangesAsync();
-            depositMessage = "Deposit successful!";
-            depositMessageColor = "green";
-            newBalance = account.Balance;
+            newBalance = result.NewBalance;
             depositCompleted = true;
-        }
-        else
-        {
-            depositMessage = "Account not found!";
-            depositMessageColor = "red";
         }
     }
 
     private async Task WithdrawFunds()
     {
-        if (string.IsNullOrWhiteSpace(accountId))
+        var result = await bankingFunctions.WithdrawFundsAsync(accountId, withdrawAmount);
+        withdrawMessage = result.Message;
+        withdrawMessageColor = result.Color;
+        if (result.Color == "green")
         {
-            withdrawMessage = "Account ID is required.";
-            withdrawMessageColor = "red";
-            return;
-        }
-
-        var account = await dbContext.Accounts.FirstOrDefaultAsync(a => a.AccountId == accountId);
-        if (account != null)
-        {
-            if (withdrawAmount <= 0)
-            {
-                withdrawMessage = "Withdrawal amount must be greater than zero.";
-                withdrawMessageColor = "red";
-                return;
-            }
-
-            if (account.Balance < withdrawAmount)
-            {
-                withdrawMessage = "Insufficient balance!";
-                withdrawMessageColor = "red";
-                return;
-            }
-
-            account.Balance -= withdrawAmount;
-            await dbContext.SaveChangesAsync();
-            withdrawMessage = "Withdrawal successful!";
-            withdrawMessageColor = "green";
-            newBalance = account.Balance;
+            newBalance = result.NewBalance;
             withdrawCompleted = true;
-        }
-        else
-        {
-            withdrawMessage = "Account not found!";
-            withdrawMessageColor = "red";
         }
     }
 
 
     private async Task TransferFunds()
     {
-        if (string.IsNullOrWhiteSpace(accountId) || string.IsNullOrWhiteSpace(recipientAccountId))
+        if (string.IsNullOrWhiteSpace(accountId))
         {
-            transferMessage = "Both Account ID and Recipient Account ID are required.";
+            transferMessage = "Please verify the source account ID first.";
             transferMessageColor = "red";
             return;
         }
-
-        using var transaction = await dbContext.Database.BeginTransactionAsync();
-
-        try
+        var result = await bankingFunctions.TransferFundsAsync(accountId, recipientAccountId, transferAmount);
+        transferMessage = result.Message;
+        transferMessageColor = result.Color;
+        if (result.Color == "green")
         {
-            var sourceAccount = await dbContext.Accounts.FirstOrDefaultAsync(a => a.AccountId == accountId);
-            var recipientAccount = await dbContext.Accounts.FirstOrDefaultAsync(a => a.AccountId == recipientAccountId);
-
-            if (sourceAccount == null || recipientAccount == null)
-            {
-                transferMessage = "One or both accounts not found!";
-                transferMessageColor = "red";
-                return;
-            }
-
-            if (transferAmount <= 0)
-            {
-                transferMessage = "Transfer amount must be greater than zero.";
-                transferMessageColor = "red";
-                return;
-            }
-
-            if (sourceAccount.Balance < transferAmount)
-            {
-                transferMessage = "Insufficient balance!";
-                transferMessageColor = "red";
-                return;
-            }
-
-            sourceAccount.Balance -= transferAmount;
-            recipientAccount.Balance += transferAmount;
-
-            await dbContext.SaveChangesAsync();
-            await transaction.CommitAsync();
-
-            transferMessage = "Transfer successful!";
-            transferMessageColor = "green";
-            newBalance = sourceAccount.Balance;
+            newBalance = result.NewSourceBalance;
             transferCompleted = true;
         }
-        catch (Exception ex)
+    }
+
+    private async Task VerifyRecipient()
+    {
+        recipientAccountFound = false;
+        recipientAccountName = string.Empty;
+        if (string.IsNullOrWhiteSpace(recipientAccountId))
         {
-            await transaction.RollbackAsync();
-            transferMessage = $"Transfer failed: {ex.Message}";
-            transferMessageColor = "red";
+            return;
+        }
+        var acct = await dbContext.Accounts.FirstOrDefaultAsync(a => a.AccountId == recipientAccountId);
+        if (acct != null)
+        {
+            recipientAccountFound = true;
+            recipientAccountName = $"{acct.Name} {acct.Surname}";
         }
     }
+
+
 }

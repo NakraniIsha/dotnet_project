@@ -83,6 +83,11 @@ namespace BankManagementSystem
                 return ("Both Account ID and Recipient Account ID are required.", "red", 0);
             }
 
+            if (sourceAccountId == recipientAccountId)
+            {
+                return ("Cannot transfer to the same account.", "red", 0);
+            }
+
             var sourceAccount = await _dbContext.Accounts.FirstOrDefaultAsync(a => a.AccountId == sourceAccountId);
             var recipientAccount = await _dbContext.Accounts.FirstOrDefaultAsync(a => a.AccountId == recipientAccountId);
 

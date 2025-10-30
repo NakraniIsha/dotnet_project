@@ -1,34 +1,45 @@
 ﻿@using BankManagementSystem.Data
 @inject AppDbContext dbContext
 
-<h2>User Information</h2>
-<table>
-    <thead>
-        <tr>
-            <th>Account ID</th>
-            <th>Name</th>
-            <th>Surname</th>
-            <th>Age</th>
-            <th>Date of Birth</th>
-            <th>Occupation</th>
-            <th>Balance</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var account in allAccounts)
-        {
-            <tr>
-                <td>@account.AccountId</td>
-                <td>@account.Name</td>
-                <td>@account.Surname</td>
-                <td>@account.Age</td>
-                <td>@account.DateOfBirth.ToShortDateString()</td>
-                <td>@account.Occupation</td>
-                <td>@account.Balance</td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div class="container-fluid py-3">
+    <div class="card shadow-sm">
+        <div class="card-header bg-secondary text-white d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Accounts</h5>
+            <small class="text-white-50">All registered customer accounts</small>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Account ID</th>
+                            <th>Name</th>
+                            <th>Surname</th>
+                            <th>Age</th>
+                            <th>Date of Birth</th>
+                            <th>Occupation</th>
+                            <th class="text-end">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var account in allAccounts)
+                        {
+                            <tr>
+                                <td><code>@account.AccountId</code></td>
+                                <td>@account.Name</td>
+                                <td>@account.Surname</td>
+                                <td>@account.Age</td>
+                                <td>@account.DateOfBirth.ToShortDateString()</td>
+                                <td>@account.Occupation</td>
+                                <td class="text-end">@account.Balance.ToString("C")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+ </div>
 
 @code {
     private List<Account> allAccounts = new List<Account>();

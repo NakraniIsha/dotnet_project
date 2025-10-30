@@ -4,74 +4,85 @@
 
 @inject RegisterService RegisterService
 
-<div class="register-container">
-    <EditForm Model="@registerModel" OnValidSubmit="@Register1" class="register-form">
-        <h1>Register</h1>
-        <div class="form-group">
-            <label for="accountType">Account Type:</label>
-            <select id="accountType" @bind="@registerModel.AccountType" class="form-control">
-                <option value="Debit">Debit</option>
-                <option value="Credit">Credit</option>
-                <option value="Saving">Saving</option>
-            </select>
-            <ValidationMessage For="@(() => registerModel.AccountType)" />
-        </div>
-        <div class="form-group">
-            <label for="name">Name:</label>
-            <InputText id="name" @bind-Value="@registerModel.Name" class="form-control" />
-            <ValidationMessage For="@(() => registerModel.Name)" />
-        </div>
-        <div class="form-group">
-            <label for="surname">Surname:</label>
-            <InputText id="surname" @bind-Value="@registerModel.Surname" class="form-control" />
-            <ValidationMessage For="@(() => registerModel.Surname)" />
-        </div>
+<div class="container-fluid my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+            <h1 class="text-center mb-4">Account Registration</h1>
 
-        <div class="form-group">
-            <label for="age">Age:</label>
-            <InputNumber id="age" @bind-Value="@registerModel.Age" class="form-control" />
-            <ValidationMessage For="@(() => registerModel.Age)" />
-        </div>
-
-        <div class="form-group">
-            <label for="dateOfBirth">Date of Birth:</label>
-            <InputDate id="dateOfBirth" @bind-Value="@registerModel.DateOfBirth" class="form-control" />
-            <ValidationMessage For="@(() => registerModel.DateOfBirth)" />
-        </div>
-
-        <div class="form-group">
-            <label for="occupation">Occupation:</label>
-            <InputText id="occupation" @bind-Value="@registerModel.Occupation" class="form-control" />
-            <ValidationMessage For="@(() => registerModel.Occupation)" />
-        </div>
-
-        <div class="form-group">
-            <label for="balance">Balance:</label>
-            <InputNumber id="balance" @bind-Value="@registerModel.Balance" class="form-control" />
-            <ValidationMessage For="@(() => registerModel.Balance)" />
-        </div>
-        <button type="submit" class="btn btn-primary">Register</button>
-        @if (!string.IsNullOrEmpty(errorMessage))
-        {
-            <div class="alert alert-danger mt-3">
-                @errorMessage
+            <!-- Account Registration Card -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white d-flex align-items-center justify-content-between">
+                    <h5 class="mb-0">Create New Account</h5>
+                    <small class="text-white-50">Complete registration form</small>
+                </div>
+                <div class="card-body">
+                    <EditForm Model="@registerModel" OnValidSubmit="@Register1">
+                        <DataAnnotationsValidator />
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Account Type</label>
+                                <select class="form-control" @bind="registerModel.AccountType">
+                                    <option value="Debit">Debit</option>
+                                    <option value="Credit">Credit</option>
+                                    <option value="Saving">Saving</option>
+                                </select>
+                                <ValidationMessage For="@(() => registerModel.AccountType)" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Name</label>
+                                <InputText class="form-control" @bind-Value="registerModel.Name" />
+                                <ValidationMessage For="@(() => registerModel.Name)" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Surname</label>
+                                <InputText class="form-control" @bind-Value="registerModel.Surname" />
+                                <ValidationMessage For="@(() => registerModel.Surname)" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Age</label>
+                                <InputNumber class="form-control" @bind-Value="registerModel.Age" />
+                                <ValidationMessage For="@(() => registerModel.Age)" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Date of Birth</label>
+                                <InputDate class="form-control" @bind-Value="registerModel.DateOfBirth" />
+                                <ValidationMessage For="@(() => registerModel.DateOfBirth)" />
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label">Occupation</label>
+                                <InputText class="form-control" @bind-Value="registerModel.Occupation" />
+                                <ValidationMessage For="@(() => registerModel.Occupation)" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Initial Balance</label>
+                                <InputNumber class="form-control" @bind-Value="registerModel.Balance" />
+                                <ValidationMessage For="@(() => registerModel.Balance)" />
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-dark w-100"><span class="oi oi-plus"></span> Create Account</button>
+                            </div>
+                        </div>
+                    </EditForm>
+                    @if (!string.IsNullOrEmpty(errorMessage))
+                    {
+                        <div class="alert alert-danger mt-3">@errorMessage</div>
+                    }
+                    @if (!string.IsNullOrEmpty(accountId))
+                    {
+                        <div class="alert alert-success mt-3">
+                            Account created successfully! ID: <strong>@accountId</strong>
+                        </div>
+                    }
+                </div>
             </div>
-        }
-
-        @if (!string.IsNullOrEmpty(accountId))
-        {
-            <div class="form-group">
-                <label for="accountId">Generated Account ID:</label>
-                <span id="accountId">@accountId</span>
-            </div>
-        }
-    </EditForm>
+        </div>
+    </div>
 </div>
 
 @code {
     private RegisterModel registerModel = new RegisterModel();
-    private string errorMessage;
-    private string accountId;
+    private string errorMessage = "";
+    private string accountId = "";
 
     private async Task Register1()
     {
@@ -87,3 +98,4 @@
         }
     }
 }
+

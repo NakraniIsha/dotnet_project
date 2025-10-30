@@ -15,9 +15,10 @@ public class RegisterService
     // Method to register a new user and create an account
     public async Task<string> RegisterUser(RegisterModel registerModel)
     {
-        if (!Validate(registerModel))
+        string validationError = Validate(registerModel);
+        if (!string.IsNullOrEmpty(validationError))
         {
-            throw new ArgumentException("Invalid registration data.");
+            throw new ArgumentException(validationError);
         }
 
         // Generate Account ID
@@ -65,51 +66,51 @@ public class RegisterService
     }
 
     // Method to validate user registration data
-    private bool Validate(RegisterModel registerModel)
+    private string Validate(RegisterModel registerModel)
     {
         // Check if the account type is provided
         if (string.IsNullOrWhiteSpace(registerModel.AccountType))
         {
-            return false;
+            return "Account type is required.";
         }
 
         // Check if the name is provided
         if (string.IsNullOrWhiteSpace(registerModel.Name))
         {
-            return false;
+            return "Name is required.";
         }
 
         // Check if the surname is provided
         if (string.IsNullOrWhiteSpace(registerModel.Surname))
         {
-            return false;
+            return "Surname is required.";
         }
 
         // Check if the age is valid (assuming age should be between 18 and 100)
         if (registerModel.Age < 18 || registerModel.Age > 100)
         {
-            return false;
+            return "Age must be between 18 and 100.";
         }
 
         // Check if the date of birth is provided
         if (registerModel.DateOfBirth == DateTime.MinValue)
         {
-            return false;
+            return "Date of birth is required.";
         }
 
         // Check if the occupation is provided
         if (string.IsNullOrWhiteSpace(registerModel.Occupation))
         {
-            return false;
+            return "Occupation is required.";
         }
 
         // Check if the balance is provided and non-negative
         if (registerModel.Balance <= 0)
         {
-            return false;
+            return "Balance must be greater than 0.";
         }
 
-        // If all checks pass, return true
-        return true;
+        // If all checks pass, return null
+        return null;
     }
 }

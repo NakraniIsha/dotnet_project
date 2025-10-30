@@ -1,129 +1,142 @@
-# Bank Management System (Blazor Server, .NET 6)
+# Bank Management System
 
-A simple **bank management** web app built with **Blazor Server** and **Entity Framework Core** (SQL Server). It demonstrates account registration, balance lookups, and basic transactions (deposit, withdraw, transfer) with an admin view for quick management.
+**Author:** Isha Nakrani (202303103510023)
+**Project Type:** Blazor Server Application  
+**Framework:** .NET 6.0 (Blazor Server)  
+**Database:** Entity Framework Core with SQL Server/SQLite  
 
-> This README was generated from the uploaded project to make it GitHub-ready. ✨
+## Description
 
-## ✨ Features
+The Bank Management System is a web-based application built using Blazor Server for managing bank accounts and transactions. It provides a user-friendly interface for account registration, deposits, withdrawals, and fund transfers. The application is designed for simplicity and ease of use, with a focus on core banking functionalities.
 
-- **Account registration** with validation (Debit/Credit/Saving)
-- **Account listing & details**
-- **Transactions**: deposit, withdraw, transfer (with basic checks)
-- **Admin panel** (password-gated) to access management actions
-- **Toast notifications** for user feedback (via Blazored.Toast)
-- **EF Core** persistence with SQL Server & migrations
-- Clean **Blazor** component structure (Pages, Shared, Data layers)
+This project demonstrates the use of Blazor components, Entity Framework for data persistence, and modern web development practices in .NET.
 
-## 🧱 Tech Stack
+## Features
 
-- **.NET**: NET6.0
-- **UI**: Blazor Server (Razor Components)
-- **Data**: Entity Framework Core (SqlServer provider)
-- **Styling**: Bootstrap, Open Iconic (via `wwwroot/css`)
-- **Packages**:
-  - `Microsoft.EntityFrameworkCore`
-  - `Microsoft.EntityFrameworkCore.SqlServer`
-  - `Microsoft.EntityFrameworkCore.Tools`
-  - `Blazored.Toast`
+- **Account Registration**: Create new bank accounts with details like name, surname, age, date of birth, occupation, and initial balance.
+- **Deposit Funds**: Add money to an existing account.
+- **Withdraw Funds**: Remove money from an account (with balance checks).
+- **Transfer Funds**: Transfer money between accounts.
+- **Account Verification**: Verify account existence and details.
+- **Admin Panel**: Administrative functionalities for managing the system (accessible via AdminPage.razor).
+- **Responsive UI**: Bootstrap-based interface for a clean and responsive design.
 
-## 🚀 Getting Started
+## Prerequisites
 
-### Prerequisites
-- [.NET 6 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
-- A SQL Server instance (LocalDB works fine), or update the connection string accordingly.
+Before running the application, ensure you have the following installed:
 
-### 1) Clone & restore
-```bash
-git clone <your-repo-url>.git
-cd BankManagementSystem
-dotnet restore
-```
+- **.NET SDK**: Version 6.0 or later. Download from [Microsoft .NET](https://dotnet.microsoft.com/download).
+- **Database**: SQL Server (Express or full) or SQLite. The app uses Entity Framework Core, so configure the connection string accordingly.
+- **Visual Studio or VS Code**: For development and debugging (optional but recommended).
+- **Git**: For cloning the repository.
 
-### 2) Configure the database
-Update **`appsettings.json`** with your SQL Server connection string:
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=Banking;Trusted_Connection=True;MultipleActiveResultSets=true"
-  }
-}
-```
+## Installation and Setup
 
-> You can also use **User Secrets** in development to avoid committing secrets. The project includes a `UserSecretsId` in the `.csproj` so you can run:
-```bash
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "your-connection-string"
-```
+1. **Clone the Repository**:
+   ```
+   git clone https://github.com/NakraniIsha/dotnet_project.git
+   cd BankManagementSystem
+   ```
 
-### 3) Create the database
-Apply Entity Framework migrations:
-```bash
-dotnet tool install --global dotnet-ef   # if not already installed
-dotnet ef database update
-```
+2. **Restore Dependencies**:
+   ```
+   dotnet restore
+   ```
 
-### 4) Run the app
-```bash
-dotnet run
-# then open the shown localhost URL (usually https://localhost:5001 or http://localhost:5000)
-```
+3. **Configure Database**:
+   - Open `appsettings.json` in the `BankManagementSystem` folder.
+   - Update the connection string under `ConnectionStrings` to point to your database (e.g., SQL Server or SQLite).
+     Example for SQL Server:
+     ```
+     "ConnectionStrings": {
+       "DefaultConnection": "Server=localhost;Database=BankDB;Trusted_Connection=True;"
+     }
+     ```
+     For SQLite:
+     ```
+     "ConnectionStrings": {
+       "DefaultConnection": "Data Source=bank.db;"
+     }
+     ```
 
-## 📂 Project Structure
-```
-BankManagementSystem/
-├─ BankManagementSystem.csproj
-├─ App.razor
-├─ _Imports.razor
-├─ Data/
-│  ├─ AppDbContext.cs
-│  ├─ Account.cs
-│  ├─ Register.cs
-│  ├─ BankingFunctions.cs
-│  ├─ AccountService.cs
-│  ├─ RegisterService.cs
-│  └─ AdminService.cs
-├─ Pages/
-│  ├─ Index.razor
-│  ├─ Register.razor
-│  ├─ AdminPage.razor
-│  ├─ AdminUserTable.razor
-│  ├─ _Host.cshtml
-│  ├─ _Layout.cshtml
-│  └─ Error.cshtml(+.cs)
-├─ Shared/
-│  ├─ MainLayout.razor(+.css)
-│  ├─ NavMenu.razor(+.css)
-│  └─ SurveyPrompt.razor
-├─ wwwroot/
-│  └─ css/ (bootstrap, open-iconic, site.css)
-├─ Migrations/ (EF Core migrations)
-└─ appsettings.json
-```
+4. **Run Database Migrations** (if using EF Core):
+   ```
+   dotnet ef database update
+   ```
+   (Ensure Entity Framework CLI is installed: `dotnet tool install --global dotnet-ef`)
 
-## 🔐 Admin Access
-The sample admin check is implemented in `Data/AdminService.cs`. **Default password is `admin` (hard‑coded) for demo only.**
+5. **Build the Application**:
+   ```
+   dotnet build
+   ```
 
-**Important:** Move admin auth to a proper identity system (e.g., ASP.NET Core Identity), store secrets outside source control, and never ship hard-coded credentials.
+6. **Run the Application**:
+   ```
+   dotnet run
+   ```
+   The application will start on `https://localhost:5001` (or `http://localhost:5000` for HTTP).
 
-## 🧪 How It Works (High Level)
+## Usage
 
-- **AppDbContext** defines the EF Core model (`RegisterModel`, `Account`) and database access.
-- **Register flow** writes to `RegisterModels`, and a service method can **promote** registrations to `Accounts`.
-- **Transactions** (deposit, withdraw, transfer) adjust balances with simple guards.
-- **UI** lives under `Pages/` (`Index.razor`, `Register.razor`, `AdminPage.razor`, etc.), with layout in `Shared/`.
+1. **Access the Application**:
+   - Open your browser and navigate to `https://localhost:5001` (or the URL shown in the console).
 
-## 🛠 Commands Reference
+2. **Register a New Account**:
+   - Go to `/register`.
+   - Fill in the form with account details (Account Type, Name, Surname, Age, Date of Birth, Occupation, Initial Balance).
+   - Click "Create Account". The account ID will be displayed upon success.
 
-- Run the dev server:
-  ```bash
-  dotnet run
-  ```
-- Add a new migration:
-  ```bash
-  dotnet ef migrations add <MigrationName>
-  ```
-- Apply migrations:
-  ```bash
-  dotnet ef database update
-  ```
+3. **Perform Transactions**:
+   - On the main page (`/`), enter an Account ID and verify it.
+   - Use the Deposit, Withdraw, or Transfer sections as needed.
+   - Transfers require specifying a recipient account ID.
+
+4. **Admin Panel**:
+   - Navigate to `/admin` (assuming AdminPage.razor is configured).
+   - Use admin credentials to access system management features. The default admin password is `admin123`.
+
+## Project Structure
+
+- **BankManagementSystem/**: Main project folder.
+  - **Pages/**: Razor pages (Index.razor, Register.razor, AdminPage.razor).
+  - **Data/**: Models and services (Account.cs, Register.cs, AppDbContext.cs, RegisterService.cs, BankingFunctions.cs, AdminService.cs).
+  - **wwwroot/**: Static files (CSS, JS, images).
+  - **Program.cs**: Application entry point.
+  - **appsettings.json**: Configuration file.
+  - **BankManagementSystem.csproj**: Project file.
+
+- **BankManagementSystem.sln**: Solution file.
+
+## Technologies Used
+
+- **Blazor Server**: For building interactive web UIs.
+- **Entity Framework Core**: ORM for database operations.
+- **Bootstrap**: CSS framework for styling.
+- **C#**: Programming language.
+- **SQL Server/SQLite**: Database options.
+
+## Contributing
+
+Contributions are welcome! If you'd like to improve the project:
+
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feature/new-feature`).
+3. Commit your changes (`git commit -am 'Add new feature'`).
+4. Push to the branch (`git push origin feature/new-feature`).
+5. Create a Pull Request.
+
+For major changes, please open an issue first to discuss. Contact the author, Isha Nakrani, for any questions.
+
+## License
+
+This project is licensed under the MIT License. See the LICENSE file for details.
+
+## Contact
+
+- **Author**: Isha Nakrani (202303103510023)
+- **Email**: 23amtics023@gmail.com
+- **GitHub**: https://github.com/NakraniIsha/dotnet_project.git
 
 ---
+
+Thank you for using the Bank Management System! If you encounter any issues, please report them via GitHub Issues.

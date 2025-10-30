@@ -14,8 +14,8 @@ namespace BankManagementSystem.Services
 
         public async Task<bool> AuthenticateAdmin(string adminPassword)
         {
-            
-            return await Task.FromResult(adminPassword == "admin");
+
+            return await Task.FromResult(adminPassword == "admin123");
         }
     }
 }
